@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Catálogo digital de uma nail designer, com serviços e preços de alongamento, banho de gel, blindagem e esmaltação em gel. A visitante vê fotos dos trabalhos, os valores e agenda pelo WhatsApp. Visual elegante em rose gold e nude, com animações ao rolar. Parecido com um site de salão de beleza ou cardápio de serviços.">
 <meta name="description" content="Letícia Nails — alongamento, banho de gel, blindagem e esmaltação em gel. Beleza, cuidado e autoestima. Agende pelo WhatsApp.">
 <meta name="theme-color" content="#3E2428">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta property="og:title" content="Letícia Nails · Catálogo de Serviços">
 <meta property="og:description" content="Alongamento, banho de gel, blindagem e esmaltação em gel. Agende pelo WhatsApp.">
 <meta property="og:image" content="img/og.jpg">
@@ -135,8 +136,8 @@ body.menu .burger i::before{transform:rotate(45deg)}body.menu .burger i::after{t
   header .btn-rg{display:none}
 }
 .brand b,.brand .script{transition:color .5s}
-#menu{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;justify-content:space-between;gap:30px;padding:120px max(7vw,26px) max(36px,env(safe-area-inset-bottom));overflow-y:auto;color:#FCEFEA;background:radial-gradient(ellipse 90% 45% at 100% 0%,#6B3946,transparent 70%),radial-gradient(ellipse 80% 40% at 0% 100%,#5A323A,transparent 70%),var(--dark);clip-path:circle(0% at calc(100% - max(5vw,18px) - 23px) 45px);visibility:hidden;transition:clip-path .9s var(--ease),visibility 0s .9s}
-body.menu #menu{clip-path:circle(150% at calc(100% - max(5vw,18px) - 23px) 45px);visibility:visible;transition:clip-path .9s var(--ease),visibility 0s}
+#menu{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;justify-content:space-between;gap:30px;padding:120px 7vw 40px;overflow-y:auto;-webkit-overflow-scrolling:touch;color:#FCEFEA;background:radial-gradient(ellipse 90% 45% at 100% 0%,#6B3946,transparent 70%),radial-gradient(ellipse 80% 40% at 0% 100%,#5A323A,transparent 70%),var(--dark);-webkit-clip-path:circle(0% at 88% 44px);clip-path:circle(0% at 88% 44px);opacity:0;visibility:hidden;pointer-events:none;transition:clip-path .9s var(--ease),-webkit-clip-path .9s var(--ease),opacity .4s,visibility 0s .9s}
+body.menu #menu{-webkit-clip-path:circle(160% at 88% 44px);clip-path:circle(160% at 88% 44px);opacity:1;visibility:visible;pointer-events:auto;transition:clip-path .9s var(--ease),-webkit-clip-path .9s var(--ease),opacity .3s,visibility 0s}
 #menu .ml{display:flex;flex-direction:column}
 #menu .ml a{text-transform:none;letter-spacing:0;display:flex;align-items:center;gap:18px;padding:10px 0;border-bottom:1px solid rgba(243,211,198,.12);text-decoration:none;overflow:hidden}
 #menu .ml small{font-size:12px;font-weight:500;letter-spacing:.2em;color:var(--rg-3);opacity:0;transition:opacity .6s}
