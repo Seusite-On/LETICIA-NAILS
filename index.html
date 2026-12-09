@@ -339,6 +339,11 @@ body.ready .hero-strip{opacity:1}
 .card:hover .gl{opacity:1}
 .card .bk{position:absolute;z-index:4;right:18px;bottom:26px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(243,211,198,.35);color:var(--rg-4);text-decoration:none;transition:background .4s,transform .5s var(--ease)}
 .card .bk:hover{background:var(--rg-2);transform:rotate(-45deg)}
+.cdots{display:none;justify-content:center;align-items:center;gap:8px;margin-top:6px}
+.cdots i{width:7px;height:7px;border-radius:99px;background:rgba(243,211,198,.3);transition:width .4s var(--ease),background .4s}
+.cdots i.on{width:26px;background:var(--rg-3)}
+.cdots span{margin-left:10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,230,224,.5)}
+@media(max-width:560px){.cdots{display:flex}}
 .ext{margin-top:60px;display:grid;grid-template-columns:.85fr 1.15fr;gap:50px;align-items:center;padding:clamp(28px,4vw,54px);border-radius:28px;border:1px solid rgba(243,211,198,.15);background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,.01));position:relative}
 .ext h3{font-family:var(--f-head);font-weight:400;font-size:clamp(30px,3.4vw,42px);line-height:1.1;color:#FCEFEA;margin-top:14px}
 .ext h3 em{font-style:italic}
@@ -355,12 +360,19 @@ body.ready .hero-strip{opacity:1}
 .ext li em{font-style:normal;font-size:11.5px;color:rgba(247,230,224,.5);white-space:nowrap}
 @media(max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.ext{grid-template-columns:1fr;gap:20px}}
-@media(max-width:560px){.cards{grid-template-columns:1fr;gap:22px}.card{position:sticky;top:calc(82px + var(--k)*14px);transform-origin:50% 0}.card p{min-height:0}.ext li span{font-size:14px}.ext li strong{font-size:21px}}
+@media(max-width:560px){
+  .cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 calc(-1*max(6vw,18px));padding:6px max(6vw,18px) 18px;scroll-padding:0 max(6vw,18px);scrollbar-width:none}
+  .cards::-webkit-scrollbar{display:none}
+  .card{flex:0 0 82%;scroll-snap-align:start;transition:transform .5s var(--ease),opacity .5s,border-color .5s}
+  .card.rv{transform:translateX(40px)}.card.rv.in{transform:none}
+  .card.off{opacity:.55;transform:scale(.95)!important}
+  .card p{min-height:0}.ext li span{font-size:14px}.ext li strong{font-size:21px}}
 </style>
 <section class="sec srv" id="servicos">
   <div class="wrap">
     <div class="head rv"><div class="eyebrow c">Catálogo &amp; valores</div><h2 class="title split">Serviços <em class="rg">principais</em></h2></div>
     <div class="cards" id="cards"></div>
+    <div class="cdots" id="cdots" aria-hidden="true"></div>
     <div class="ext rv z">
       <div><div class="eyebrow">Adicionais</div><h3>Detalhes que fazem <em class="rg">a diferença</em></h3><p class="nt">Combine com qualquer serviço principal.</p></div>
       <ul id="extras"></ul>
@@ -628,12 +640,22 @@ const darks=$$('.srv,.cta'),cardsEl=$$('.card');cardsEl.forEach((c,i)=>c.style.s
 const scrollFx=()=>{
   if(reduce)return;
   darks.forEach(el=>{const r=el.getBoundingClientRect(),p=Math.min(Math.max((innerHeight-r.top)/(innerHeight*.7),0),1),i=(1-p)*5,rad=(1-p)*56;el.style.clipPath=p>=1?'':`inset(0 ${i.toFixed(2)}vw round ${rad.toFixed(1)}px)`});
-  const stack=innerWidth<=560;
+  const stack=false;
   cardsEl.forEach((c,i)=>{const n=cardsEl[i+1];if(!stack||!n){c.style.scale='';c.style.filter='';return}
     const cr=c.getBoundingClientRect(),nr=n.getBoundingClientRect(),p=Math.min(Math.max((cr.bottom-nr.top)/cr.height,0),1);
     c.style.scale=(1-p*.07).toFixed(3);c.style.filter=`brightness(${(1-p*.35).toFixed(3)})`});
 };
 addEventListener('scroll',()=>requestAnimationFrame(scrollFx),{passive:true});addEventListener('resize',scrollFx);scrollFx();
+
+/* carrossel de serviços no celular */
+const cardsBox=$('#cards'),cdots=$('#cdots');
+cdots.innerHTML=cardsEl.map(()=>'<i></i>').join('')+'<span>arraste →</span>';
+const dotsEls=$$('i',cdots);
+const onCards=()=>{if(innerWidth>560){cardsEl.forEach(c=>c.classList.remove('off'));return}
+  const w=cardsEl[0].offsetWidth+14,k=Math.round(cardsBox.scrollLeft/w);
+  dotsEls.forEach((d,i)=>d.classList.toggle('on',i===k));cardsEl.forEach((c,i)=>c.classList.toggle('off',i!==k));
+  const sp=$('span',cdots);if(sp&&cardsBox.scrollLeft>20)sp.style.opacity=0};
+cardsBox.addEventListener('scroll',()=>requestAnimationFrame(onCards),{passive:true});addEventListener('resize',onCards);onCards();
 
 /* menu mobile */
 const menuEl=$('#menu'),burger=$('#burger');
